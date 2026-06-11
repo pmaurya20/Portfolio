@@ -1,101 +1,624 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Priyanka Maurya - Frontend Lead Portfolio</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Priyanka Maurya – Frontend Lead Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-body{font-family:Arial,sans-serif;max-width:1000px;margin:auto;padding:20px;line-height:1.6}
-header{text-align:center;padding:30px 0}
-section{margin:30px 0}
-h1,h2{margin-bottom:10px}
-.card{border:1px solid #ddd;padding:15px;margin:10px 0;border-radius:8px}
-.skills span{display:inline-block;border:1px solid #ccc;padding:6px 10px;margin:4px;border-radius:20px}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:        #0f0f0f;
+    --ink-soft:   #3a3a3a;
+    --ink-muted:  #888;
+    --canvas:     #f8f6f2;
+    --paper:      #ffffff;
+    --accent:     #2d6a4f;       /* deep forest green – precise, reliable */
+    --accent-lt:  #d8f3dc;
+    --accent-glow:#52b788;
+    --rule:       #e0ddd7;
+    --mono-bg:    #f0ede8;
+    --tag-bg:     #eaf4ee;
+    --tag-text:   #1b4332;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--canvas);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(248,246,242,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--ink-soft); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 56px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    border-right: 1px solid var(--rule);
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent-glow);
+    margin-bottom: 1.2rem;
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 5vw, 4.4rem);
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 1.6rem;
+  }
+  h1 em {
+    font-style: italic; color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1.05rem; color: var(--ink-soft);
+    max-width: 440px; line-height: 1.75;
+    margin-bottom: 2.4rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    padding: 0.75rem 1.8rem; border-radius: 4px;
+    font-size: 0.875rem; font-weight: 600; letter-spacing: 0.03em;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #1b4332; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: var(--accent);
+    padding: 0.75rem 1.8rem; border-radius: 4px;
+    font-size: 0.875rem; font-weight: 600; letter-spacing: 0.03em;
+    text-decoration: none; border: 1.5px solid var(--accent);
+    transition: background 0.2s, transform 0.15s; cursor: pointer;
+  }
+  .btn-ghost:hover { background: var(--accent-lt); transform: translateY(-1px); }
+
+  .hero-right {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem;
+    gap: 2.5rem;
+  }
+  .stat-block {
+    border-left: 3px solid var(--accent-glow);
+    padding-left: 1.4rem;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem; color: var(--ink); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-muted);
+    margin-top: 0.3rem;
+  }
+  .contact-strip {
+    display: flex; flex-direction: column; gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .contact-strip a {
+    font-size: 0.875rem; color: var(--ink-soft);
+    text-decoration: none; display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .contact-strip a:hover { color: var(--accent); }
+  .contact-strip .ci {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--accent-glow); width: 14px;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 6rem; border-top: 1px solid var(--rule); }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent-glow); margin-bottom: 0.8rem;
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--ink); margin-bottom: 3rem;
+    line-height: 1.15;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 1.6rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .skill-card:hover {
+    border-color: var(--accent-glow);
+    box-shadow: 0 4px 20px rgba(45,106,79,0.08);
+  }
+  .skill-cat {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    background: var(--tag-bg); color: var(--tag-text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; padding: 0.25rem 0.6rem;
+    border-radius: 3px; white-space: nowrap;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-meta {}
+  .exp-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: var(--accent-glow);
+    letter-spacing: 0.05em; margin-bottom: 0.4rem;
+  }
+  .exp-company {
+    font-weight: 600; font-size: 0.95rem; color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+  .exp-location { font-size: 0.8rem; color: var(--ink-muted); }
+  .exp-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem; color: var(--ink);
+    margin-bottom: 0.6rem; line-height: 1.2;
+  }
+  .exp-about { font-size: 0.875rem; color: var(--ink-soft); margin-bottom: 1rem; }
+  .exp-projects { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1rem; }
+  .exp-project {
+    background: var(--mono-bg);
+    border-radius: 6px; padding: 0.9rem 1.1rem;
+  }
+  .exp-project-name {
+    font-weight: 600; font-size: 0.875rem; color: var(--ink); margin-bottom: 0.2rem;
+  }
+  .exp-project-desc { font-size: 0.82rem; color: var(--ink-soft); }
+  .exp-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+  /* ── ACHIEVEMENTS ── */
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem;
+  }
+  .ach-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: var(--paper); border: 1px solid var(--rule);
+    border-radius: 8px; padding: 1.4rem;
+  }
+  .ach-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent-glow); flex-shrink: 0; margin-top: 6px;
+  }
+  .ach-text { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.6; }
+
+  /* ── EDUCATION ── */
+  .edu-list { display: flex; flex-direction: column; gap: 1.2rem; }
+  .edu-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 1.6rem; background: var(--paper);
+    border: 1px solid var(--rule); border-radius: 8px;
+    flex-wrap: wrap; gap: 0.5rem;
+  }
+  .edu-degree { font-weight: 600; font-size: 0.95rem; color: var(--ink); }
+  .edu-inst { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.15rem; }
+  .edu-right { text-align: right; }
+  .edu-year { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--ink-muted); }
+  .edu-score {
+    font-weight: 600; color: var(--accent);
+    font-size: 0.95rem; margin-top: 0.15rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 3rem 2rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.82rem; color: var(--ink-muted);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * { animation: fadeUp 0.6s ease both; }
+  .hero-left > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.35s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 4rem 2rem 2rem; border-right: none; border-bottom: 1px solid var(--rule); }
+    .hero-right { padding: 2rem; flex-direction: row; flex-wrap: wrap; gap: 2rem; }
+    .stat-block { flex: 1 1 140px; }
+    section { padding: 4rem 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .exp-meta { display: flex; gap: 1.5rem; align-items: baseline; flex-wrap: wrap; }
+  }
+  @media (max-width: 500px) {
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    .hero-left { padding: 3rem 1.5rem 2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-left > * { animation: none; }
+  }
 </style>
 </head>
 <body>
-<header>
-<h1>Priyanka Maurya</h1>
-<p>Frontend Lead | Angular | React | TypeScript</p>
-<p>9.5+ Years Experience</p>
-</header>
 
-<section>
-<h2>About Me</h2>
-<p>
-Frontend Developer with 9.5 years of experience building enterprise web applications using Angular and React.
-Experienced in reusable component design, state management, API integration, performance optimization, and team leadership.
-</p>
-</section>
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-name">Priyanka Maurya</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Highlights</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 
-<section>
-<h2>Skills</h2>
-<div class="skills">
-<span>Angular</span>
-<span>React</span>
-<span>Next.js</span>
-<span>TypeScript</span>
-<span>JavaScript</span>
-<span>RxJS</span>
-<span>NgRx</span>
-<span>Redux</span>
-<span>HTML5</span>
-<span>CSS3</span>
-<span>SCSS</span>
-<span>Azure</span>
-<span>Jest</span>
-<span>Jasmine</span>
-<span>Cypress</span>
-</div>
-</section>
-
-<section>
-<h2>Highlighted Projects</h2>
-
-<div class="card">
-<h3>Banking Customer Portal</h3>
-<p>Angular, NgRx, RxJS, Azure</p>
-<ul>
-<li>Built reusable UI components.</li>
-<li>Integrated REST APIs.</li>
-<li>Implemented lazy loading and performance optimization.</li>
-<li>Led frontend development activities.</li>
-</ul>
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <p class="eyebrow">Frontend Lead Developer · Mumbai, India</p>
+    <h1>Building <em>precise,<br>scalable</em> web<br>products.</h1>
+    <p class="hero-desc">
+      9.5 years crafting enterprise-grade frontends — from insurance portals and payment gateways to dining platforms and ecommerce. Expert in React and Angular.
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:pihu20111993@gmail.com" class="btn-primary">Get in Touch</a>
+      <a href="https://linkedin.com/in/priyanka-maurya" target="_blank" class="btn-ghost">LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-block">
+      <div class="stat-num">9.5</div>
+      <div class="stat-label">Years of experience</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Enterprise domains</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">React &amp; Angular</div>
+      <div class="stat-label">Dual framework expertise</div>
+    </div>
+    <div class="contact-strip" id="contact">
+      <a href="mailto:pihu20111993@gmail.com"><span class="ci">@</span> pihu20111993@gmail.com</a>
+      <a href="tel:+919870656533"><span class="ci">☎</span> +91 98706 56533</a>
+      <a href="https://linkedin.com/in/priyanka-maurya" target="_blank"><span class="ci">in</span> priyanka-maurya</a>
+      <a href="https://github.com/pmaurya20" target="_blank"><span class="ci">⌥</span> pmaurya20</a>
+    </div>
+  </div>
 </div>
 
-<div class="card">
-<h3>Insurance Claim Management System</h3>
-<p>React, Redux, TypeScript</p>
-<ul>
-<li>Developed claim processing workflows.</li>
-<li>Created reusable React hooks.</li>
-<li>Improved application performance.</li>
-<li>Implemented unit testing.</li>
-</ul>
-</div>
-
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Technical Stack</p>
+  <h2>What I build with</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-cat">React Ecosystem</div>
+      <div class="skill-tags">
+        <span class="tag">React 16+</span>
+        <span class="tag">React Hooks</span>
+        <span class="tag">Redux</span>
+        <span class="tag">Redux Thunk</span>
+        <span class="tag">Context API</span>
+        <span class="tag">React Router</span>
+        <span class="tag">Next.js</span>
+        <span class="tag">HOC</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Angular Ecosystem</div>
+      <div class="skill-tags">
+        <span class="tag">Angular 8–18+</span>
+        <span class="tag">NgRx</span>
+        <span class="tag">RxJS</span>
+        <span class="tag">Angular Material</span>
+        <span class="tag">Lazy Loading</span>
+        <span class="tag">HTTP Interceptors</span>
+        <span class="tag">OnPush CD</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Languages</div>
+      <div class="skill-tags">
+        <span class="tag">TypeScript</span>
+        <span class="tag">JavaScript ES6+</span>
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+        <span class="tag">SASS/SCSS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Testing</div>
+      <div class="skill-tags">
+        <span class="tag">Jest</span>
+        <span class="tag">Cypress</span>
+        <span class="tag">Unit Testing</span>
+        <span class="tag">E2E Testing</span>
+        <span class="tag">Integration Testing</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">UI &amp; Accessibility</div>
+      <div class="skill-tags">
+        <span class="tag">Bootstrap</span>
+        <span class="tag">Responsive Design</span>
+        <span class="tag">WCAG</span>
+        <span class="tag">Cross-browser</span>
+        <span class="tag">Angular Material</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Tools &amp; DevOps</div>
+      <div class="skill-tags">
+        <span class="tag">REST APIs</span>
+        <span class="tag">Git / GitHub</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Optimizely A/B</span>
+        <span class="tag">.NET Integration</span>
+      </div>
+    </div>
+  </div>
 </section>
 
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Career</p>
+  <h2>Work experience</h2>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">May 2025 – Mar 2026</div>
+        <div class="exp-company">Doodleblue</div>
+        <div class="exp-location">Digital Transformation</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Frontend Developer</div>
+        <p class="exp-about">Digital transformation company delivering web applications for US-based dining platforms.</p>
+        <div class="exp-projects">
+          <div class="exp-project">
+            <div class="exp-project-name">Noodles – USA Dining Platform</div>
+            <div class="exp-project-desc">Architected scalable Angular UI; integrated third-party data providers using NgRx.</div>
+          </div>
+          <div class="exp-project">
+            <div class="exp-project-name">Jacksons – USA Dining Project</div>
+            <div class="exp-project-desc">Built responsive dining web app with Redux state management, lazy-loaded routes, and REST API integrations.</div>
+          </div>
+        </div>
+        <div class="exp-stack">
+          <span class="tag">Angular 18+</span><span class="tag">NgRx</span><span class="tag">RxJS</span>
+          <span class="tag">React 16+</span><span class="tag">Redux</span><span class="tag">Next.js</span>
+          <span class="tag">TypeScript</span><span class="tag">Jest</span><span class="tag">Cypress</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Aug 2023 – Mar 2025</div>
+        <div class="exp-company">ICICI Lombard</div>
+        <div class="exp-location">Insurance · Product</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Senior Manager – React &amp; Angular Frontend</div>
+        <p class="exp-about">Product-based insurance company developing digital platforms for health insurance and payments.</p>
+        <div class="exp-projects">
+          <div class="exp-project">
+            <div class="exp-project-name">Health Insurance Platform</div>
+            <div class="exp-project-desc">Enterprise-grade Angular 18+ UI with Angular Material, enhancing customer experience across all devices.</div>
+          </div>
+          <div class="exp-project">
+            <div class="exp-project-name">Plutus Payment Gateway</div>
+            <div class="exp-project-desc">Secure payment modules with NgRx-driven state and backend API integration.</div>
+          </div>
+        </div>
+        <div class="exp-stack">
+          <span class="tag">Angular 18+</span><span class="tag">NgRx</span><span class="tag">Angular Material</span>
+          <span class="tag">RxJS</span><span class="tag">TypeScript</span><span class="tag">.NET</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Nov 2020 – Jul 2023</div>
+        <div class="exp-company">Apexon</div>
+        <div class="exp-location">Ecommerce · Service</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Senior Software Engineer – React &amp; Angular</div>
+        <p class="exp-about">Service-based company delivering scalable ecommerce solutions for global clients.</p>
+        <div class="exp-projects">
+          <div class="exp-project">
+            <div class="exp-project-name">Cooney Brothers &amp; Stellar (USA Ecommerce)</div>
+            <div class="exp-project-desc">React + Redux frontends with Optimizely CMS/A/B testing to drive conversion across two retail clients.</div>
+          </div>
+          <div class="exp-project">
+            <div class="exp-project-name">Vitamin Shopee (USA)</div>
+            <div class="exp-project-desc">Ecommerce features using Angular 8+ with .NET backend integration.</div>
+          </div>
+        </div>
+        <div class="exp-stack">
+          <span class="tag">React 16+</span><span class="tag">Redux</span><span class="tag">Angular 8+</span>
+          <span class="tag">Optimizely</span><span class="tag">TypeScript</span><span class="tag">.NET</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Sep 2018 – Oct 2020</div>
+        <div class="exp-company">Locobuzz</div>
+        <div class="exp-location">SaaS · Product</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Front End Developer</div>
+        <p class="exp-about">Product company building social media management tools and internal web platforms.</p>
+        <div class="exp-stack">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+          <span class="tag">jQuery</span><span class="tag">.NET</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">May 2017 – Apr 2018</div>
+        <div class="exp-company">Paperplane</div>
+        <div class="exp-location">Ecommerce · Service</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Front End Developer</div>
+        <p class="exp-about">Service company delivering ecommerce and client-focused web apps for US clients.</p>
+        <div class="exp-stack">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Bootstrap</span>
+          <span class="tag">JavaScript</span><span class="tag">jQuery</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Feb 2016 – Mar 2017</div>
+        <div class="exp-company">PRDXN</div>
+        <div class="exp-location">Service</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Front End Developer</div>
+        <p class="exp-about">Developed user-facing features, reusable code libraries, and responsive websites.</p>
+        <div class="exp-stack">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+          <span class="tag">jQuery</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="section-label">Impact</p>
+  <h2>Key highlights</h2>
+  <div class="ach-grid">
+    <div class="ach-item"><div class="ach-dot"></div><div class="ach-text">Led frontend architecture across enterprise products in insurance, ecommerce, and dining domains.</div></div>
+    <div class="ach-item"><div class="ach-dot"></div><div class="ach-text">Delivered performance-optimized Angular and React apps with lazy loading, tree shaking, and OnPush change detection.</div></div>
+    <div class="ach-item"><div class="ach-dot"></div><div class="ach-text">Implemented Optimizely A/B testing that directly improved ecommerce conversion rates for US clients.</div></div>
+    <div class="ach-item"><div class="ach-dot"></div><div class="ach-text">Established coding standards, code review processes, and component libraries adopted across multiple teams.</div></div>
+    <div class="ach-item"><div class="ach-dot"></div><div class="ach-text">Mentored and upskilled junior and mid-level frontend developers across all roles.</div></div>
+    <div class="ach-item"><div class="ach-dot"></div><div class="ach-text">Ensured WCAG accessibility compliance and cross-browser compatibility across all delivered products.</div></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
 <section>
-<h2>Experience Summary</h2>
-<p>Frontend Lead / Senior Frontend Developer</p>
-<ul>
-<li>Angular 8–18</li>
-<li>React.js</li>
-<li>TypeScript & JavaScript</li>
-<li>Team Leadership</li>
-<li>Code Reviews & Mentoring</li>
-</ul>
+  <p class="section-label">Education</p>
+  <h2>Academic background</h2>
+  <div class="edu-list">
+    <div class="edu-item">
+      <div>
+        <div class="edu-degree">BE – Computer Science</div>
+        <div class="edu-inst">MGMCET, Mumbai</div>
+      </div>
+      <div class="edu-right">
+        <div class="edu-year">2011 – 2015</div>
+        <div class="edu-score">64.56%</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-degree">HSC</div>
+        <div class="edu-inst">NKT, Thane</div>
+      </div>
+      <div class="edu-right">
+        <div class="edu-year">2008 – 2010</div>
+        <div class="edu-score">75.5%</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-degree">SSC</div>
+        <div class="edu-inst">RP Mangla</div>
+      </div>
+      <div class="edu-right">
+        <div class="edu-year">2008</div>
+        <div class="edu-score">79.9%</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-<h2>Contact</h2>
-<p>Email: your-email@example.com</p>
-<p>LinkedIn: Add your LinkedIn URL</p>
-<p>GitHub: Add your GitHub URL</p>
-<p>Location: Mumbai, India</p>
-</section>
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Priyanka Maurya · <a href="mailto:pihu20111993@gmail.com">pihu20111993@gmail.com</a> · +91 98706 56533</p>
+  <p style="margin-top:0.4rem;">
+    <a href="https://linkedin.com/in/priyanka-maurya" target="_blank">LinkedIn</a> ·
+    <a href="https://github.com/pmaurya20" target="_blank">GitHub</a> ·
+    <a href="https://stackoverflow.com/users/priyanka-maurya" target="_blank">Stack Overflow</a>
+  </p>
+</footer>
 
 </body>
 </html>
